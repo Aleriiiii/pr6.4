@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Логін</title>
+</head>
+
+<body>
+
+<h2>Сторінка входу</h2>
+
+<input id="login" placeholder="логін"><br>
+<input id="pass" type="password" placeholder="пароль"><br><br>
+
+<button onclick="login()">Увійти</button>
+<button onclick="goRegister()">Реєстрація</button>
+
+<script>
+function goRegister() {
+    window.location.href = "register.html";
+}
+
+function login() {
+    let login = document.getElementById("login").value;
+    let pass = document.getElementById("pass").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    for (let u of users) {
+        if (u.login === login && u.pass === pass) {
+            localStorage.setItem("currentUser", JSON.stringify(u));
+            window.location.href = "home.html";
+            return;
+        }
+    }
+
+    alert("Невірний логін або пароль");
+}
+</script>
+
+</body>
+</html>
